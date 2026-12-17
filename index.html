@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco de Questões — Prescrição e Extinção da Punibilidade</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f1eb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#222;line-height:1.55;padding:24px 16px 60px}
+.wrap{max-width:860px;margin:0 auto}
+.badge{display:inline-block;background:#1a2a4a;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:8px;margin-bottom:14px}
+h1{font-size:26px;color:#1a2a4a;margin-bottom:4px}
+.sub{color:#6b6b6b;font-size:14px;margin-bottom:20px}
+.stats{background:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:16px}
+.srow{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:12px}
+.st{display:flex;flex-direction:column}
+.st b{font-size:24px;color:#1a2a4a}
+.st.ok b{color:#2e7d32}.st.no b{color:#c62828}
+.st span{font-size:12px;color:#777;text-transform:uppercase;letter-spacing:.04em}
+.bar{height:8px;background:#e8e4da;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#1a2a4a;transition:width .3s}
+.ptxt{font-size:12px;color:#777;margin-top:6px}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.nav button{width:38px;height:38px;border:1px solid #ddd6c8;background:#ece8df;border-radius:8px;font-weight:700;color:#555;cursor:pointer;font-size:13px}
+.nav button.act{background:#1a2a4a;color:#fff;border-color:#1a2a4a}
+.nav button.ok{background:#dff0e0;border-color:#9cc9a0;color:#2e7d32}
+.nav button.no{background:#fbe1e1;border-color:#e6a3a3;color:#c62828}
+.nav button.act.ok,.nav button.act.no{outline:3px solid #1a2a4a;outline-offset:1px}
+.qc{display:none;background:#fff;border-radius:14px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.qc.vis{display:block}
+.qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.qtag{background:#dfe9f7;color:#1a2a4a;font-weight:700;font-size:12px;padding:4px 10px;border-radius:6px}
+.qex{color:#777;font-size:12.5px}
+.qt{font-weight:700;color:#1a2a4a;font-size:15px;margin:8px 0 10px}
+.en{background:#f7f5f0;border-left:4px solid #1a2a4a;padding:12px 14px;border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+.cm{font-weight:600;margin-bottom:12px;font-size:15px}
+.alt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid #e2ddd2;border-radius:10px;padding:11px 14px;margin-bottom:8px;cursor:pointer;font-size:14.5px;color:#222;font-family:inherit;line-height:1.5}
+.alt:hover:not(:disabled){border-color:#1a2a4a}
+.alt .lt{flex:0 0 28px;height:28px;border-radius:50%;background:#ece8df;display:flex;align-items:center;justify-content:center;font-weight:700;color:#1a2a4a}
+.alt:disabled{cursor:default}
+.alt.cor{background:#e5f4e6;border-color:#66bb6a}.alt.cor .lt{background:#2e7d32;color:#fff}
+.alt.err{background:#fde8e8;border-color:#ef9a9a}.alt.err .lt{background:#c62828;color:#fff}
+.fb{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14px}
+.fb.ok{display:block;background:#e5f4e6;color:#1b5e20}
+.fb.no{display:block;background:#fde8e8;color:#8e1c1c}
+.acts{display:none;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.acts.on{display:flex}
+.b1,.b2,.b3{font-family:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer;background:#fff}
+.b1{border:1.5px solid #1a2a4a;color:#1a2a4a}
+.b2{border:1.5px solid #d48a1a;color:#a8650a}
+.b3{border:1.5px solid #bbb;color:#555}
+.gab{margin-left:auto;font-size:13px;color:#555}
+.gab b{color:#1a2a4a;font-size:15px}
+.fu{display:none;margin-top:12px;background:#d8e2f0;border-radius:10px;padding:12px 14px;font-size:14px}
+.ca{display:none;margin-top:12px;background:#fff8e6;border-left:4px solid #e0a12b;border-radius:0 10px 10px 0;padding:12px 14px;font-size:14px}
+.fu.on,.ca.on{display:block}
+.fu h4{color:#1a2a4a;margin-bottom:6px;font-size:14px}
+.ca h4{color:#a8650a;margin-bottom:6px;font-size:14px}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.pager button{font-family:inherit;background:#1a2a4a;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:14px}
+.pager button:disabled{background:#b9b4aa;cursor:default}
+.pager span{color:#666;font-size:14px}
+.foot{text-align:center;color:#999;font-size:12px;margin-top:28px}
+@media(max-width:560px){h1{font-size:21px}.qc{padding:16px}.gab{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="badge">📌 Banco de Questões OAB · Direito Penal</div>
+<h1>Extinção da Punibilidade e Prescrição</h1>
+<p class="sub">Causas de extinção, prescrição, causas suspensivas e interruptivas (CP, arts. 107 a 120) · Prof. Caqui · Master5 OAB</p>
+<div class="stats">
+ <div class="srow">
+  <div class="st"><b id="sR">0</b><span>Respondidas</span></div>
+  <div class="st ok"><b id="sA">0</b><span>Acertos</span></div>
+  <div class="st no"><b id="sE">0</b><span>Erros</span></div>
+ </div>
+ <div class="bar"><i id="pb"></i></div>
+ <div class="ptxt" id="pt"></div>
+</div>
+<div class="nav" id="nv"></div>
+<div id="qs"></div>
+<div class="pager">
+ <button id="bp" onclick="go(cur-1)">← Anterior</button>
+ <span id="pi"></span>
+ <button id="bn" onclick="go(cur+1)">Próxima →</button>
+</div>
+<p class="foot">Material elaborado por Sabrine Arantes @sabrinedireito · Uso pessoal · Proibida a reprodução e o repasse · Lei 9.610/98</p>
+</div>
+<script>
+function cl(t){return t.replace(/^(Correto|Errado)\s*[:!.]\s*/,'');}
+const QUESTOES = [
+ {
+  "num": 1,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Rol do art. 107",
+  "enunciado": "Sobre as causas de extinção da punibilidade, assinale a afirmativa correta.",
+  "comando": "",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "O casamento da vítima com o agente ainda extingue a punibilidade nos crimes sexuais.",
+   "B": "O rol do art. 107 é exemplificativo, havendo outras causas na legislação, como a reparação do dano no peculato culposo antes da sentença irrecorrível.",
+   "C": "A extinção da punibilidade apaga a existência do crime.",
+   "D": "O rol do art. 107 do CP é taxativo."
+  },
+  "feedbacks": {
+   "A": "Errado: os incisos VII e VIII foram revogados pela Lei 11.106/2005.",
+   "B": "Correto: art. 312, § 3º, entre outras.",
+   "C": "Errado: o crime existiu; o Estado só perde o poder de punir.",
+   "D": "Errado: há causas fora do art. 107."
+  },
+  "fundamento": "CP, art. 107 (rol exemplificativo). Art. 312, § 3º: no peculato culposo, a reparação do dano, se precede à sentença irrecorrível, extingue a punibilidade.",
+  "caqui": "MAPA-RRP no art. 107, mas há outras causas espalhadas pela lei."
+ },
+ {
+  "num": 2,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Morte e certidão falsa",
+  "enunciado": "O juiz declarou extinta a punibilidade de Rui com base em certidão de óbito. Depois, descobriu-se que a certidão era falsa e que Rui estava vivo.",
+  "comando": "Segundo o STF e o STJ:",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "a decisão é inexistente e o processo pode ser retomado.",
+   "B": "nada pode ser feito, pela coisa julgada.",
+   "C": "cabe revisão criminal pro societate.",
+   "D": "Rui só responde pelo uso de documento falso."
+  },
+  "feedbacks": {
+   "A": "Correto: decisão baseada em fato inexistente.",
+   "B": "Errado: os tribunais afastam a coisa julgada nesse caso.",
+   "C": "Errado: não existe revisão criminal contra o réu.",
+   "D": "Errado: ele responde também pelo crime original."
+  },
+  "fundamento": "CPP, art. 62: no caso de morte do acusado, o juiz somente à vista da certidão de óbito declarará extinta a punibilidade. STF e STJ: a decisão fundada em certidão de óbito falsa é inexistente, permitindo a retomada do processo.",
+  "caqui": "Quem \"morre\" de mentira volta a responder."
+ },
+ {
+  "num": 3,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Anistia, graça e indulto",
+  "enunciado": "Assinale a afirmativa correta.",
+  "comando": "",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "O indulto apaga todos os efeitos da condenação.",
+   "B": "A anistia é concedida por decreto do Presidente da República.",
+   "C": "A graça atinge um grupo indeterminado de condenados.",
+   "D": "A anistia é concedida por lei do Congresso Nacional e atinge fatos; graça e indulto são concedidos por decreto presidencial."
+  },
+  "feedbacks": {
+   "A": "Errado: o indulto mantém os efeitos secundários (Súm. 631 STJ).",
+   "B": "Errado: a anistia é por lei.",
+   "C": "Errado: a graça é individual.",
+   "D": "Correto: CF, arts. 48, VIII, e 84, XII."
+  },
+  "fundamento": "CF, art. 48, VIII: cabe ao Congresso Nacional dispor sobre anistia. Art. 84, XII: compete ao Presidente da República conceder indulto e comutar penas.",
+  "caqui": "Anistia: lei e fatos. Graça e indulto: decreto e pessoas."
+ },
+ {
+  "num": 4,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Efeitos do indulto",
+  "enunciado": "Condenado por furto foi beneficiado por indulto natalino. Depois, cometeu novo crime.",
+  "comando": "Segundo o STJ:",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "ele não é reincidente, pois o indulto apaga a condenação.",
+   "B": "ele pode ser considerado reincidente, pois o indulto não atinge os efeitos secundários da condenação.",
+   "C": "o indulto extingue também a obrigação de indenizar.",
+   "D": "o indulto equivale à abolitio criminis."
+  },
+  "feedbacks": {
+   "A": "Errado: a condenação permanece.",
+   "B": "Correto: Súmula 631 do STJ.",
+   "C": "Errado: os efeitos extrapenais permanecem.",
+   "D": "Errado: a abolitio afeta a lei, não a pessoa."
+  },
+  "fundamento": "Súmula 631 do STJ: o indulto extingue os efeitos primários da condenação (pretensão executória), mas não atinge os efeitos secundários, penais ou extrapenais.",
+  "caqui": "Indulto tira a pena, não a \"ficha\"."
+ },
+ {
+  "num": 5,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Hediondos",
+  "enunciado": "Condenado por crime hediondo pediu graça ao Presidente da República.",
+  "comando": "Segundo a Constituição:",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "os crimes hediondos são insuscetíveis de graça ou anistia.",
+   "B": "é possível, mas apenas após cumprir metade da pena.",
+   "C": "é possível, por ser ato discricionário.",
+   "D": "é possível se houver bom comportamento."
+  },
+  "feedbacks": {
+   "A": "Correto: CF, art. 5º, XLIII.",
+   "B": "Errado: não há essa hipótese.",
+   "C": "Errado: há vedação constitucional.",
+   "D": "Errado: não há essa hipótese."
+  },
+  "fundamento": "CF, art. 5º, XLIII: a lei considerará crimes inafiançáveis e insuscetíveis de graça ou anistia a prática da tortura, o tráfico ilícito de entorpecentes e drogas afins, o terrorismo e os definidos como crimes hediondos. Lei 8.072/90, art. 2º, I: veda também o indulto.",
+  "caqui": "3TH (tortura, tráfico, terrorismo e hediondos): sem graça, sem anistia."
+ },
+ {
+  "num": 6,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Abolitio criminis",
+  "enunciado": "Após o trânsito em julgado da condenação de Ana, entrou em vigor lei que deixou de considerar crime a conduta praticada.",
+  "comando": "Assinale a afirmativa correta.",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "A lei não retroage, pela coisa julgada.",
+   "B": "Ana só se beneficia se ainda não tiver começado a cumprir a pena.",
+   "C": "Cessam a execução e os efeitos penais da condenação, mas os efeitos civis permanecem.",
+   "D": "Cessam todos os efeitos, inclusive a obrigação de indenizar."
+  },
+  "feedbacks": {
+   "A": "Errado: a lei mais benéfica retroage mesmo após o trânsito em julgado.",
+   "B": "Errado: vale a qualquer tempo.",
+   "C": "Correto: art. 2º do CP.",
+   "D": "Errado: os efeitos civis permanecem."
+  },
+  "fundamento": "CP, art. 2º: ninguém pode ser punido por fato que lei posterior deixa de considerar crime, cessando em virtude dela a execução e os efeitos penais da sentença condenatória. Art. 107, III.",
+  "caqui": "Abolitio apaga o penal, não o civil."
+ },
+ {
+  "num": 7,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Continuidade normativo-típica",
+  "enunciado": "A Lei 12.015/2009 revogou o art. 214 do CP (atentado violento ao pudor), mas a conduta passou a integrar o crime de estupro (art. 213).",
+  "comando": "Quem foi condenado pelo antigo art. 214:",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "deve ser absolvido por revisão criminal.",
+   "B": "responde por contravenção.",
+   "C": "não foi beneficiado por abolitio criminis, pois houve continuidade normativo-típica.",
+   "D": "teve a punibilidade extinta por abolitio criminis."
+  },
+  "feedbacks": {
+   "A": "Errado: não há fundamento para absolvição.",
+   "B": "Errado: a conduta segue como crime.",
+   "C": "Correto: princípio da continuidade normativo-típica.",
+   "D": "Errado: a conduta continuou sendo crime."
+  },
+  "fundamento": "Princípio da continuidade normativo-típica: quando a conduta revogada continua tipificada em outro dispositivo, não há abolitio criminis, apenas deslocamento do tipo penal.",
+  "caqui": "Mudou de endereço, mas continua sendo crime."
+ },
+ {
+  "num": 8,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Decadência",
+  "enunciado": "Vítima de crime de ação penal privada soube quem era o autor em 10 de janeiro, mas só ofereceu queixa-crime em 20 de agosto do mesmo ano.",
+  "comando": "Assinale a afirmativa correta.",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "A queixa é tempestiva, pois o prazo é de 1 ano.",
+   "B": "Operou-se a decadência, pois o prazo de 6 meses é contado do dia em que a vítima soube quem era o autor.",
+   "C": "Não há prazo para a queixa.",
+   "D": "O prazo é contado da data do fato e é de 8 meses."
+  },
+  "feedbacks": {
+   "A": "Errado: o prazo é de 6 meses.",
+   "B": "Correto: art. 103 do CP.",
+   "C": "Errado: há prazo decadencial.",
+   "D": "Errado: conta-se do conhecimento da autoria."
+  },
+  "fundamento": "CP, art. 103: salvo disposição expressa em contrário, o ofendido decai do direito de queixa ou de representação se não o exerce dentro do prazo de 6 meses, contado do dia em que veio a saber quem é o autor do crime.",
+  "caqui": "6 meses a partir de quando a vítima descobre \"quem foi\"."
+ },
+ {
+  "num": 9,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Renúncia x perdão",
+  "enunciado": "Sobre a renúncia e o perdão do ofendido, assinale a afirmativa correta.",
+  "comando": "",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "O perdão é cabível na ação penal pública condicionada.",
+   "B": "A renúncia pode ocorrer após o trânsito em julgado.",
+   "C": "A renúncia ocorre antes da queixa e é unilateral; o perdão ocorre durante a ação e depende de aceitação.",
+   "D": "Ambos dependem de aceitação do autor."
+  },
+  "feedbacks": {
+   "A": "Errado: perdão só na ação privada.",
+   "B": "Errado: a renúncia é anterior à ação.",
+   "C": "Correto: arts. 104 a 106 do CP.",
+   "D": "Errado: a renúncia não depende de aceitação."
+  },
+  "fundamento": "CP, art. 104: o direito de queixa não pode ser exercido quando renunciado expressa ou tacitamente. Art. 105: o perdão do ofendido, nos crimes em que somente se procede mediante queixa, obsta ao prosseguimento da ação. Art. 106, III: se o querelado o recusa, não produz efeito.",
+  "caqui": "Renúncia: antes e sozinha. Perdão: depois e a dois."
+ },
+ {
+  "num": 10,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Indivisibilidade do perdão",
+  "enunciado": "Na ação penal privada contra três querelados, a querelante concedeu perdão a todos. Dois aceitaram e um recusou.",
+  "comando": "Assinale a afirmativa correta.",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "A querelante deve renunciar.",
+   "B": "O perdão vale para os três.",
+   "C": "Extingue-se a punibilidade dos dois que aceitaram; o processo prossegue contra quem recusou.",
+   "D": "O perdão não vale para ninguém."
+  },
+  "feedbacks": {
+   "A": "Errado: a renúncia é anterior à ação.",
+   "B": "Errado: quem recusa não é atingido.",
+   "C": "Correto: art. 106, I e III.",
+   "D": "Errado: vale para quem aceitou."
+  },
+  "fundamento": "CP, art. 106: o perdão, no processo ou fora dele, expresso ou tácito: I — se concedido a qualquer dos querelados, a todos aproveita; III — se o querelado o recusa, não produz efeito.",
+  "caqui": "O perdão é oferecido a todos, mas só alcança quem aceita."
+ },
+ {
+  "num": 11,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Indenização e renúncia",
+  "enunciado": "A vítima de crime de ação privada recebeu do autor a indenização pelo dano causado pelo crime, fora de juizado especial.",
+  "comando": "Segundo o CP:",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "houve renúncia tácita.",
+   "B": "houve perdão do ofendido.",
+   "C": "o recebimento da indenização não implica renúncia tácita.",
+   "D": "houve perempção."
+  },
+  "feedbacks": {
+   "A": "Errado: o CP afasta.",
+   "B": "Errado: o perdão pressupõe ação em curso e aceitação.",
+   "C": "Correto: art. 104, parágrafo único.",
+   "D": "Errado: a perempção pressupõe ação em curso e negligência."
+  },
+  "fundamento": "CP, art. 104, parágrafo único: importa renúncia tácita ao direito de queixa a prática de ato incompatível com a vontade de exercê-lo; não a implica, todavia, o fato de receber o ofendido a indenização do dano causado pelo crime. (No JECrim, a composição civil homologada acarreta renúncia — Lei 9.099/95, art. 74.)",
+  "caqui": "Receber a indenização não é abrir mão da queixa (fora do JECrim)."
+ },
+ {
+  "num": 12,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Retratação",
+  "enunciado": "Em qual crime a retratação do agente extingue a punibilidade?",
+  "comando": "",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "Injúria.",
+   "B": "Calúnia.",
+   "C": "Estelionato.",
+   "D": "Lesão corporal."
+  },
+  "feedbacks": {
+   "A": "Errado: não cabe retratação na injúria.",
+   "B": "Correto: art. 143 (calúnia e difamação).",
+   "C": "Errado: não há previsão.",
+   "D": "Errado: não há previsão."
+  },
+  "fundamento": "CP, art. 143: o querelado que, antes da sentença, se retrata cabalmente da calúnia ou da difamação, fica isento de pena. Art. 342, § 2º: falso testemunho.",
+  "caqui": "Retratação: calúnia, difamação e falso testemunho — injúria não."
+ },
+ {
+  "num": 13,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Perdão judicial",
+  "enunciado": "Dirigindo com imprudência, Paulo causou acidente que matou seu filho. O juiz concedeu perdão judicial.",
+  "comando": "Assinale a afirmativa correta.",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "O perdão judicial depende de aceitação de Paulo.",
+   "B": "A sentença é condenatória e gera reincidência.",
+   "C": "A sentença é declaratória da extinção da punibilidade e não gera reincidência.",
+   "D": "O perdão judicial cabe em qualquer crime."
+  },
+  "feedbacks": {
+   "A": "Errado: é ato do juiz, unilateral.",
+   "B": "Errado: Súmula 18 STJ.",
+   "C": "Correto: art. 120 e Súmula 18 do STJ.",
+   "D": "Errado: só nos casos previstos em lei."
+  },
+  "fundamento": "CP, art. 120: a sentença que conceder perdão judicial não será considerada para efeitos de reincidência. Súmula 18 do STJ: a sentença concessiva do perdão judicial é declaratória da extinção da punibilidade, não subsistindo qualquer efeito condenatório. Art. 121, § 5º.",
+  "caqui": "Perdão judicial: sem condenação, sem reincidência."
+ },
+ {
+  "num": 14,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Crime pressuposto",
+  "enunciado": "Prescreveu a pretensão punitiva do furto. Mário, que recebeu o bem sabendo que era produto do furto, está sendo processado por receptação.",
+  "comando": "Assinale a afirmativa correta.",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "Mário deve ser absolvido por falta de crime anterior.",
+   "B": "A extinção da punibilidade do crime pressuposto não se estende à receptação.",
+   "C": "A receptação também prescreveu automaticamente.",
+   "D": "A extinção da punibilidade do furto se estende à receptação."
+  },
+  "feedbacks": {
+   "A": "Errado: o furto existiu.",
+   "B": "Correto: art. 108 do CP.",
+   "C": "Errado: cada crime tem seu prazo.",
+   "D": "Errado: o art. 108 afasta."
+  },
+  "fundamento": "CP, art. 108: a extinção da punibilidade de crime que é pressuposto, elemento constitutivo ou circunstância agravante de outro não se estende a este.",
+  "caqui": "O furto \"morreu\" para a punição, mas a receptação continua viva."
+ },
+ {
+  "num": 15,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Tabela do art. 109",
+  "enunciado": "Crime com pena máxima de 6 anos.",
+  "comando": "A prescrição da pretensão punitiva em abstrato ocorre em:",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "12 anos.",
+   "B": "4 anos.",
+   "C": "16 anos.",
+   "D": "8 anos."
+  },
+  "feedbacks": {
+   "A": "Correto: acima de 4 até 8 → 12 anos.",
+   "B": "Errado: 4 anos é para pena de 1 a 2.",
+   "C": "Errado: 16 anos é para pena acima de 8 até 12.",
+   "D": "Errado: 8 anos é para pena acima de 2 até 4."
+  },
+  "fundamento": "CP, art. 109: III — em 12 anos, se o máximo da pena é superior a 4 anos e não excede a 8.",
+  "caqui": "Escada: 20, 16, 12, 8, 4, 3."
+ },
+ {
+  "num": 16,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Pena inferior a 1 ano",
+  "enunciado": "Crime cometido em 2022, com pena máxima de 6 meses de detenção.",
+  "comando": "O prazo da prescrição da pretensão punitiva é de:",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "2 anos.",
+   "B": "1 ano.",
+   "C": "3 anos.",
+   "D": "4 anos."
+  },
+  "feedbacks": {
+   "A": "Errado: era o prazo antes da Lei 12.234/2010.",
+   "B": "Errado: não há esse prazo.",
+   "C": "Correto: art. 109, VI.",
+   "D": "Errado: 4 anos é para pena de 1 a 2 anos."
+  },
+  "fundamento": "CP, art. 109, VI: em 3 anos, se o máximo da pena é inferior a 1 ano (redação da Lei 12.234/2010).",
+  "caqui": "Pena menor que 1 ano: 3 anos (desde 2010)."
+ },
+ {
+  "num": 17,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Redução pela metade",
+  "enunciado": "Lúcio tinha 20 anos na data do furto simples (pena de 1 a 4 anos).",
+  "comando": "A prescrição da pretensão punitiva em abstrato ocorrerá em:",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "4 anos.",
+   "B": "6 anos.",
+   "C": "8 anos.",
+   "D": "2 anos."
+  },
+  "feedbacks": {
+   "A": "Correto: 8 anos ÷ 2 = 4 anos.",
+   "B": "Errado: não há essa fração.",
+   "C": "Errado: faltou a redução do art. 115.",
+   "D": "Errado: a redução é de metade, uma só vez."
+  },
+  "fundamento": "CP, art. 115: são reduzidos de metade os prazos de prescrição quando o criminoso era, ao tempo do crime, menor de 21 anos, ou, na data da sentença, maior de 70 anos.",
+  "caqui": "\"21 no fato, 70 na sentença\": prazo cortado pela metade."
+ },
+ {
+  "num": 18,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Maior de 70 anos",
+  "enunciado": "Rita tinha 69 anos quando foi condenada em primeira instância e completou 70 anos antes do julgamento da apelação, que confirmou a condenação.",
+  "comando": "Segundo o STF e o STJ, a redução do art. 115:",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "aplica-se apenas à PPE.",
+   "B": "não se aplica, pois considera-se a data da primeira decisão condenatória.",
+   "C": "aplica-se a qualquer tempo da execução.",
+   "D": "aplica-se, pois ela completou 70 anos antes do acórdão."
+  },
+  "feedbacks": {
+   "A": "Errado: aplica-se a todas as espécies.",
+   "B": "Correto: entendimento do STF e do STJ.",
+   "C": "Errado: o marco é a sentença.",
+   "D": "Errado: o acórdão confirmatório não conta."
+  },
+  "fundamento": "CP, art. 115: maior de 70 anos na data da sentença. STF e STJ: entende-se como a primeira decisão condenatória, não o acórdão que apenas a confirma.",
+  "caqui": "Conta o dia em que foi condenada pela primeira vez."
+ },
+ {
+  "num": 19,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Reincidência e prescrição",
+  "enunciado": "Réu reincidente responde a processo por crime com pena máxima de 4 anos, ainda sem sentença.",
+  "comando": "O prazo da prescrição da pretensão punitiva é de:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "10 anos e 8 meses.",
+   "B": "6 anos.",
+   "C": "12 anos.",
+   "D": "8 anos."
+  },
+  "feedbacks": {
+   "A": "Errado: o aumento de 1/3 não se aplica à PPP.",
+   "B": "Errado: não há essa faixa.",
+   "C": "Errado: não há essa faixa.",
+   "D": "Correto: Súmula 220 do STJ."
+  },
+  "fundamento": "Súmula 220 do STJ: a reincidência não influi no prazo da prescrição da pretensão punitiva. CP, art. 110, caput: o aumento de 1/3 vale só para a pretensão executória.",
+  "caqui": "Reincidência só \"engorda\" a PPE."
+ },
+ {
+  "num": 20,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "PPE do reincidente",
+  "enunciado": "Condenado reincidente teve pena de 3 anos fixada em sentença transitada em julgado.",
+  "comando": "A prescrição da pretensão executória ocorre em:",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "6 anos.",
+   "B": "10 anos e 8 meses.",
+   "C": "8 anos.",
+   "D": "12 anos."
+  },
+  "feedbacks": {
+   "A": "Errado: não há essa faixa.",
+   "B": "Correto: 8 anos + 1/3 = 10 anos e 8 meses.",
+   "C": "Errado: faltou o aumento de 1/3.",
+   "D": "Errado: não é a faixa correta."
+  },
+  "fundamento": "CP, art. 110, caput: a prescrição depois de transitar em julgado a sentença condenatória regula-se pela pena aplicada e verifica-se nos prazos fixados no artigo anterior, os quais se aumentam de 1/3, se o condenado é reincidente.",
+  "caqui": "Pena de 3 → 8 anos; reincidente → +1/3 = 10 anos e 8 meses."
+ },
+ {
+  "num": 21,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Multa isolada",
+  "enunciado": "Crime punido exclusivamente com pena de multa.",
+  "comando": "A prescrição ocorre em:",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "2 anos.",
+   "B": "3 anos.",
+   "C": "4 anos.",
+   "D": "1 ano."
+  },
+  "feedbacks": {
+   "A": "Correto: art. 114, I.",
+   "B": "Errado: 3 anos é para pena privativa inferior a 1 ano.",
+   "C": "Errado: não é o prazo da multa.",
+   "D": "Errado: não há esse prazo."
+  },
+  "fundamento": "CP, art. 114: a prescrição da pena de multa ocorrerá: I — em 2 anos, quando a multa for a única cominada ou aplicada; II — no mesmo prazo estabelecido para prescrição da pena privativa de liberdade, quando a multa for alternativa ou cumulativamente cominada ou cumulativamente aplicada.",
+  "caqui": "Multa sozinha: 2 anos."
+ },
+ {
+  "num": 22,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Concurso de crimes",
+  "enunciado": "Réu condenado por crime continuado: pena de 1 ano, aumentada de 2/3 pela continuidade (1 ano e 8 meses).",
+  "comando": "A prescrição será calculada com base em:",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "1 ano e 8 meses.",
+   "B": "na pena máxima em abstrato.",
+   "C": "1 ano, sem o acréscimo da continuidade.",
+   "D": "na soma das penas de todos os crimes."
+  },
+  "feedbacks": {
+   "A": "Errado: o acréscimo não é computado.",
+   "B": "Errado: após a sentença, usa-se a pena aplicada.",
+   "C": "Correto: art. 119 e Súmula 497 do STF.",
+   "D": "Errado: no continuado não há soma."
+  },
+  "fundamento": "CP, art. 119: no caso de concurso de crimes, a extinção da punibilidade incidirá sobre a pena de cada um, isoladamente. Súmula 497 do STF: quando se tratar de crime continuado, a prescrição regula-se pela pena imposta na sentença, não se computando o acréscimo decorrente da continuação.",
+  "caqui": "Para a prescrição, cada crime \"sozinho\"."
+ },
+ {
+  "num": 23,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Prescrição virtual",
+  "enunciado": "O juiz extinguiu o processo por prescrição, calculando a pena que provavelmente aplicaria ao réu, caso o condenasse.",
+  "comando": "Segundo o STJ, a decisão:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "está correta, por economia processual.",
+   "B": "está correta se o MP concordar.",
+   "C": "está correta apenas para crimes de menor potencial ofensivo.",
+   "D": "é inadmissível, pois não se reconhece prescrição com base em pena hipotética."
+  },
+  "feedbacks": {
+   "A": "Errado: a Súmula 438 veda.",
+   "B": "Errado: a concordância do MP não muda a regra.",
+   "C": "Errado: não há exceção.",
+   "D": "Correto: Súmula 438 do STJ."
+  },
+  "fundamento": "Súmula 438 do STJ: é inadmissível a extinção da punibilidade pela prescrição da pretensão punitiva com fundamento em pena hipotética, independentemente da existência ou sorte do processo penal.",
+  "caqui": "Prescrição \"de bola de cristal\" não existe."
+ },
+ {
+  "num": 24,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Prescrição retroativa",
+  "enunciado": "Fato em 2017. Denúncia recebida em fevereiro de 2018. Sentença condenatória publicada em maio de 2023, fixando pena de 1 ano e 6 meses. O MP não recorreu.",
+  "comando": "Assinale a afirmativa correta.",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "A prescrição deve ser contada da data do fato até a sentença.",
+   "B": "Ocorreu prescrição executória.",
+   "C": "Ocorreu a prescrição retroativa, pois entre o recebimento da denúncia e a sentença passaram mais de 4 anos.",
+   "D": "Não houve prescrição, pois a pena máxima do crime é alta."
+  },
+  "feedbacks": {
+   "A": "Errado: a contagem não pode ter início antes da denúncia.",
+   "B": "Errado: ainda não houve trânsito em julgado para ambas as partes.",
+   "C": "Correto: pena de 1a6m → 4 anos (art. 110, § 1º).",
+   "D": "Errado: com trânsito para a acusação, vale a pena aplicada."
+  },
+  "fundamento": "CP, art. 110, § 1º: a prescrição, depois da sentença condenatória com trânsito em julgado para a acusação ou depois de improvido seu recurso, regula-se pela pena aplicada, não podendo, em nenhuma hipótese, ter por termo inicial data anterior à da denúncia ou queixa. Art. 109, V: pena de 1 a 2 anos → 4 anos.",
+  "caqui": "Retroativa: pena aplicada, de trás para frente, até a denúncia."
+ },
+ {
+  "num": 25,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Lei 12.234/2010",
+  "enunciado": "Para crime cometido em 2015, a defesa pede o reconhecimento da prescrição retroativa entre a data do fato e o recebimento da denúncia.",
+  "comando": "O pedido:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "depende de concordância do MP.",
+   "B": "deve ser acolhido, pois a lei é inconstitucional.",
+   "C": "deve ser acolhido, se o prazo tiver passado.",
+   "D": "deve ser rejeitado, pois a prescrição retroativa não pode ter termo inicial anterior à denúncia ou queixa."
+  },
+  "feedbacks": {
+   "A": "Errado: não depende do MP.",
+   "B": "Errado: o STF reconheceu a constitucionalidade.",
+   "C": "Errado: a lei veda esse período.",
+   "D": "Correto: art. 110, § 1º (Lei 12.234/2010)."
+  },
+  "fundamento": "CP, art. 110, § 1º (Lei 12.234/2010): não podendo, em nenhuma hipótese, ter por termo inicial data anterior à da denúncia ou queixa. O STF declarou a regra constitucional (HC 122.694).",
+  "caqui": "Desde 2010, o período fato → denúncia ficou de fora da retroativa."
+ },
+ {
+  "num": 26,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Termo inicial — crime permanente",
+  "enunciado": "Em extorsão mediante sequestro, a vítima foi privada da liberdade de 5 a 20 de março.",
+  "comando": "A prescrição começa a correr:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "na data do recebimento da denúncia.",
+   "B": "em 5 de março.",
+   "C": "na data do pagamento do resgate.",
+   "D": "em 20 de março, quando cessou a permanência."
+  },
+  "feedbacks": {
+   "A": "Errado: o recebimento interrompe, não inicia.",
+   "B": "Errado: nos permanentes, conta-se do fim da permanência.",
+   "C": "Errado: o crime se consuma com a privação da liberdade e se prolonga.",
+   "D": "Correto: art. 111, III."
+  },
+  "fundamento": "CP, art. 111, III: a prescrição, antes de transitar em julgado a sentença final, começa a correr, nos crimes permanentes, do dia em que cessou a permanência.",
+  "caqui": "Crime permanente: o cronômetro só começa quando o crime \"para\"."
+ },
+ {
+  "num": 27,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Termo inicial — bigamia",
+  "enunciado": "Carlos casou-se pela segunda vez em 2005, ainda casado. O fato só se tornou conhecido em 2024.",
+  "comando": "A prescrição começa a correr:",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "na data do primeiro casamento.",
+   "B": "em 2024, quando o fato se tornou conhecido.",
+   "C": "em 2005.",
+   "D": "na data do divórcio."
+  },
+  "feedbacks": {
+   "A": "Errado: não é o marco legal.",
+   "B": "Correto: art. 111, IV.",
+   "C": "Errado: o art. 111, IV, traz regra especial.",
+   "D": "Errado: não é o marco legal."
+  },
+  "fundamento": "CP, art. 111, IV: nos de bigamia e nos de falsificação ou alteração de assentamento do registro civil, da data em que o fato se tornou conhecido.",
+  "caqui": "Bigamia e registro civil: conta da descoberta."
+ },
+ {
+  "num": 28,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Vítima criança",
+  "enunciado": "Em 2021, um adolescente de 13 anos foi vítima de estupro de vulnerável. A ação penal ainda não foi proposta.",
+  "comando": "A prescrição começa a correr:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "na data em que a vítima noticiar o crime.",
+   "B": "na data em que a vítima completar 21 anos.",
+   "C": "na data do crime.",
+   "D": "na data em que a vítima completar 18 anos."
+  },
+  "feedbacks": {
+   "A": "Errado: o marco é a maioridade.",
+   "B": "Errado: a lei fala em 18 anos.",
+   "C": "Errado: há regra especial.",
+   "D": "Correto: art. 111, V."
+  },
+  "fundamento": "CP, art. 111, V (Lei 14.344/2022): nos crimes contra a dignidade sexual ou que envolvam violência contra a criança e o adolescente, previstos neste Código ou em legislação especial, da data em que a vítima completar 18 anos, salvo se a esse tempo já houver sido proposta a ação penal.",
+  "caqui": "A vítima criança ganha tempo: o cronômetro só liga aos 18."
+ },
+ {
+  "num": 29,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Termo inicial da PPE — STF",
+  "enunciado": "O MP não recorreu da sentença condenatória, que transitou em julgado para a acusação em março de 2022. A defesa apelou, e o trânsito para a defesa ocorreu em 2024.",
+  "comando": "Segundo o STF (Tema 788), a prescrição da pretensão executória começa a correr:",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "na data do início do cumprimento da pena.",
+   "B": "em 2024, com o trânsito em julgado para ambas as partes.",
+   "C": "na data da sentença.",
+   "D": "em março de 2022."
+  },
+  "feedbacks": {
+   "A": "Errado: o início do cumprimento interrompe a PPE.",
+   "B": "Correto: STF, Tema 788 (ARE 848.107).",
+   "C": "Errado: não é o marco.",
+   "D": "Errado: o trânsito para a acusação ocorreu após 12/11/2020, então vale a nova tese."
+  },
+  "fundamento": "STF, Tema 788 (ARE 848.107, 2023): o prazo para o início da contagem da prescrição executória deve ter como marco inicial o trânsito em julgado para ambas as partes. Modulação: aplica-se aos casos com trânsito em julgado para a acusação após 12/11/2020.",
+  "caqui": "Pela lei: \"para a acusação\". Pelo STF: \"para ambas as partes\"."
+ },
+ {
+  "num": 30,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Evasão do condenado",
+  "enunciado": "Condenado a 8 anos fugiu após cumprir 6 anos.",
+  "comando": "A prescrição da pretensão executória será regulada:",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "pelo tempo que resta da pena (2 anos).",
+   "B": "pela pena total de 8 anos.",
+   "C": "pela pena máxima em abstrato.",
+   "D": "não há prescrição após fuga."
+  },
+  "feedbacks": {
+   "A": "Correto: art. 113.",
+   "B": "Errado: o art. 113 manda considerar o restante.",
+   "C": "Errado: após o trânsito, usa-se a pena concreta.",
+   "D": "Errado: a prescrição corre a partir da fuga."
+  },
+  "fundamento": "CP, art. 113: no caso de evadir-se o condenado ou de revogar-se o livramento condicional, a prescrição é regulada pelo tempo que resta da pena.",
+  "caqui": "Fugiu? Conta-se o que faltava cumprir."
+ },
+ {
+  "num": 31,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Causas suspensivas",
+  "enunciado": "Não é causa suspensiva (impeditiva) da prescrição:",
+  "comando": "",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "a pendência de questão prejudicial sobre a existência do crime em outro processo.",
+   "B": "o recebimento da denúncia.",
+   "C": "o cumprimento de pena no exterior.",
+   "D": "o período em que o acordo de não persecução penal não foi cumprido nem rescindido."
+  },
+  "feedbacks": {
+   "A": "Errado: é causa suspensiva (art. 116, I).",
+   "B": "Correto: o recebimento da denúncia é causa interruptiva (art. 117, I).",
+   "C": "Errado: é causa suspensiva (art. 116, II).",
+   "D": "Errado: é causa suspensiva (art. 116, IV)."
+  },
+  "fundamento": "CP, art. 116: antes de passar em julgado a sentença final, a prescrição não corre: I — enquanto não resolvida questão prejudicial; II — enquanto o agente cumpre pena no exterior; III — na pendência de embargos de declaração ou de recursos aos Tribunais Superiores, quando inadmissíveis; IV — enquanto não cumprido ou não rescindido o ANPP. Art. 117, I: interrompe-se pelo recebimento da denúncia.",
+  "caqui": "Suspensão pausa; interrupção zera."
+ },
+ {
+  "num": 32,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Recursos inadmissíveis",
+  "enunciado": "A defesa interpôs recurso especial manifestamente inadmissível, apenas para tentar alcançar a prescrição.",
+  "comando": "Segundo o CP, após o Pacote Anticrime:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "a prescrição continua correndo normalmente.",
+   "B": "o recurso interrompe a prescrição.",
+   "C": "o réu perde o direito à prescrição.",
+   "D": "a prescrição não corre na pendência de recursos aos Tribunais Superiores, quando inadmissíveis."
+  },
+  "feedbacks": {
+   "A": "Errado: o art. 116, III, suspende.",
+   "B": "Errado: é causa suspensiva, não interruptiva.",
+   "C": "Errado: não há essa sanção.",
+   "D": "Correto: art. 116, III (Lei 13.964/2019)."
+  },
+  "fundamento": "CP, art. 116, III (Lei 13.964/2019): na pendência de embargos de declaração ou de recursos aos Tribunais Superiores, quando inadmissíveis.",
+  "caqui": "Recurso só para \"ganhar tempo\" pausa o cronômetro."
+ },
+ {
+  "num": 33,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Citação por edital",
+  "enunciado": "O réu, citado por edital, não compareceu nem constituiu advogado. O processo e a prescrição foram suspensos (CPP, art. 366).",
+  "comando": "Segundo o STJ, a suspensão da prescrição:",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "é limitada ao prazo da prescrição regulado pelo máximo da pena cominada.",
+   "B": "é de, no máximo, 2 anos.",
+   "C": "é indefinida, até que o réu seja encontrado.",
+   "D": "não existe; só o processo se suspende."
+  },
+  "feedbacks": {
+   "A": "Correto: Súmula 415 do STJ (e STF, Tema 438).",
+   "B": "Errado: não há esse prazo fixo.",
+   "C": "Errado: isso tornaria o crime imprescritível.",
+   "D": "Errado: o art. 366 suspende ambos."
+  },
+  "fundamento": "Súmula 415 do STJ: o período de suspensão do prazo prescricional é regulado pelo máximo da pena cominada. STF, Tema 438: em caso de inatividade processual decorrente de citação por edital, ressalvados os crimes previstos na Constituição como imprescritíveis, é constitucional limitar o período de suspensão do prazo prescricional ao tempo de prescrição da pena máxima em abstrato cominada ao crime.",
+  "caqui": "A pausa do art. 366 tem limite: o prazo da pena máxima."
+ },
+ {
+  "num": 34,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Causas interruptivas",
+  "enunciado": "Assinale a alternativa que contém apenas causas interruptivas da prescrição.",
+  "comando": "",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "Recebimento da denúncia, pronúncia e sentença condenatória recorrível.",
+   "B": "Oferecimento da denúncia e sentença absolutória.",
+   "C": "Oferecimento da denúncia e trânsito em julgado.",
+   "D": "Citação do réu e interrogatório."
+  },
+  "feedbacks": {
+   "A": "Correto: art. 117, I, II e IV.",
+   "B": "Errado: o oferecimento e a absolvição não interrompem.",
+   "C": "Errado: o oferecimento não interrompe.",
+   "D": "Errado: não estão no art. 117."
+  },
+  "fundamento": "CP, art. 117: o curso da prescrição interrompe-se: I — pelo recebimento da denúncia ou da queixa; II — pela pronúncia; III — pela decisão confirmatória da pronúncia; IV — pela publicação da sentença ou acórdão condenatórios recorríveis; V — pelo início ou continuação do cumprimento da pena; VI — pela reincidência.",
+  "caqui": "REPRO-CON-SEN-CUM-REI. Receber, não oferecer."
+ },
+ {
+  "num": 35,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Efeito da interrupção",
+  "enunciado": "Interrompida a prescrição pelo recebimento da denúncia, o prazo:",
+  "comando": "",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "é reduzido pela metade.",
+   "B": "fica suspenso até a sentença.",
+   "C": "continua de onde parou.",
+   "D": "começa a correr novamente, por inteiro, do dia da interrupção."
+  },
+  "feedbacks": {
+   "A": "Errado: não há redução.",
+   "B": "Errado: o prazo recomeça a correr.",
+   "C": "Errado: isso é a suspensão.",
+   "D": "Correto: art. 117, § 2º."
+  },
+  "fundamento": "CP, art. 117, § 2º: interrompida a prescrição, salvo a hipótese do inciso V deste artigo, todo o prazo começa a correr, novamente, do dia da interrupção.",
+  "caqui": "Interrupção = botão \"reset\"."
+ },
+ {
+  "num": 36,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Acórdão confirmatório",
+  "enunciado": "O tribunal negou provimento à apelação da defesa e confirmou a condenação imposta na sentença, mantendo a pena.",
+  "comando": "Segundo o STF, esse acórdão:",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "só interrompe se aumentar a pena.",
+   "B": "suspende a prescrição.",
+   "C": "interrompe a prescrição, pois o acórdão condenatório sempre interrompe, inclusive quando confirma a sentença.",
+   "D": "não interrompe a prescrição, por ser meramente confirmatório."
+  },
+  "feedbacks": {
+   "A": "Errado: interrompe mesmo mantendo ou reduzindo a pena.",
+   "B": "Errado: é causa interruptiva.",
+   "C": "Correto: STF, HC 176.473 (2020).",
+   "D": "Errado: o STF superou esse entendimento."
+  },
+  "fundamento": "STF, HC 176.473 (2020): nos termos do inciso IV do art. 117 do CP, o acórdão condenatório sempre interrompe a prescrição, inclusive quando confirmatório da sentença de 1º grau, seja mantendo, reduzindo ou aumentando a pena anteriormente imposta.",
+  "caqui": "Acórdão condenatório sempre \"zera\" o cronômetro."
+ },
+ {
+  "num": 37,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Pronúncia e desclassificação",
+  "enunciado": "O réu foi pronunciado por homicídio doloso, mas o Tribunal do Júri desclassificou o crime para homicídio culposo.",
+  "comando": "Quanto à pronúncia:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "passa a ser causa suspensiva.",
+   "B": "deixa de interromper a prescrição, pela desclassificação.",
+   "C": "é anulada.",
+   "D": "continua sendo causa interruptiva da prescrição."
+  },
+  "feedbacks": {
+   "A": "Errado: não há conversão.",
+   "B": "Errado: a Súmula 191 afasta.",
+   "C": "Errado: não há anulação.",
+   "D": "Correto: Súmula 191 do STJ."
+  },
+  "fundamento": "Súmula 191 do STJ: a pronúncia é causa interruptiva da prescrição, ainda que o Tribunal do Júri venha a desclassificar o crime.",
+  "caqui": "A pronúncia vale como marco, mesmo com desclassificação."
+ },
+ {
+  "num": 38,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Comunicabilidade da interrupção",
+  "enunciado": "Dois réus respondem pelo mesmo crime. A interrupção da prescrição pelo recebimento da denúncia:",
+  "comando": "",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "produz efeitos relativamente a todos os autores do crime.",
+   "B": "vale só para o réu citado primeiro.",
+   "C": "vale só para o réu reincidente.",
+   "D": "depende de requerimento do MP para cada réu."
+  },
+  "feedbacks": {
+   "A": "Correto: art. 117, § 1º.",
+   "B": "Errado: o § 1º estende a todos.",
+   "C": "Errado: a reincidência é pessoal (inciso VI), e não é o caso.",
+   "D": "Errado: o efeito é automático."
+  },
+  "fundamento": "CP, art. 117, § 1º: excetuados os casos dos incisos V e VI deste artigo, a interrupção da prescrição produz efeitos relativamente a todos os autores do crime.",
+  "caqui": "Interrupção da PPP alcança todos; cumprimento da pena e reincidência são pessoais."
+ },
+ {
+  "num": 39,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "PPP x PPE",
+  "enunciado": "Sobre os efeitos das espécies de prescrição, assinale a afirmativa correta.",
+  "comando": "",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "A prescrição da pretensão punitiva afasta todos os efeitos da condenação; a executória extingue só a pena, mantendo os efeitos secundários, como a reincidência.",
+   "B": "A prescrição punitiva só ocorre após o trânsito em julgado.",
+   "C": "A prescrição executória apaga todos os efeitos da condenação.",
+   "D": "Nenhuma das duas afeta a reincidência."
+  },
+  "feedbacks": {
+   "A": "Correto: distinção entre PPP e PPE.",
+   "B": "Errado: a PPP ocorre antes do trânsito.",
+   "C": "Errado: a PPE mantém efeitos secundários.",
+   "D": "Errado: a PPP impede a reincidência."
+  },
+  "fundamento": "A PPP impede a formação do título condenatório (não gera reincidência nem maus antecedentes). A PPE pressupõe condenação definitiva e extingue apenas a pena, mantendo os efeitos secundários (reincidência, título executivo civil).",
+  "caqui": "PPP apaga tudo; PPE só a pena."
+ },
+ {
+  "num": 40,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Crimes imprescritíveis",
+  "enunciado": "Segundo a Constituição Federal, são imprescritíveis:",
+  "comando": "",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "a tortura e o tráfico de drogas.",
+   "B": "os crimes hediondos.",
+   "C": "o terrorismo e o homicídio qualificado.",
+   "D": "o racismo e a ação de grupos armados, civis ou militares, contra a ordem constitucional e o Estado Democrático."
+  },
+  "feedbacks": {
+   "A": "Errado: são inafiançáveis, mas prescrevem.",
+   "B": "Errado: os hediondos prescrevem.",
+   "C": "Errado: prescrevem normalmente.",
+   "D": "Correto: CF, art. 5º, XLII e XLIV."
+  },
+  "fundamento": "CF, art. 5º, XLII: a prática do racismo constitui crime inafiançável e imprescritível. XLIV: constitui crime inafiançável e imprescritível a ação de grupos armados, civis ou militares, contra a ordem constitucional e o Estado Democrático.",
+  "caqui": "\"RAÇÃO\": RAcismo e AÇÃO de grupos armados."
+ },
+ {
+  "num": 41,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Injúria racial",
+  "enunciado": "Sobre a injúria racial, assinale a afirmativa correta.",
+  "comando": "",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "Prescreve normalmente, por estar no art. 140 do CP.",
+   "B": "É imprescritível, pois o STF a equiparou ao racismo, e a Lei 14.532/2023 a levou para a Lei 7.716/89.",
+   "C": "Extingue-se pela retratação.",
+   "D": "É crime de ação penal privada."
+  },
+  "feedbacks": {
+   "A": "Errado: o entendimento foi superado.",
+   "B": "Correto: STF, HC 154.248; Lei 14.532/2023.",
+   "C": "Errado: a retratação não alcança a injúria.",
+   "D": "Errado: a ação é pública incondicionada."
+  },
+  "fundamento": "STF, HC 154.248 (2021): a injúria racial é espécie do gênero racismo e, portanto, imprescritível. Lei 14.532/2023: tipificou a injúria racial no art. 2º-A da Lei 7.716/89.",
+  "caqui": "Injúria racial = racismo = imprescritível."
+ }
+];
+let cur = 0;
+const st = {};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function init(){
+  const nv=document.getElementById('nv'), qs=document.getElementById('qs');
+  QUESTOES.forEach((q,i)=>{
+    const b=document.createElement('button'); b.textContent=q.num; b.onclick=()=>go(i); nv.appendChild(b);
+    qs.appendChild(bc(q,i));
+  });
+  go(0); us();
+}
+function bc(q,i){
+  const d=document.createElement('div'); d.className='qc'; d.id='q'+i;
+  let h='<div class="qh"><span class="qtag">Questão '+q.num+'</span><span class="qex">'+esc(q.exame)+'</span></div>';
+  h+='<div class="qt">'+esc(q.titulo)+'</div>';
+  h+='<div class="en">'+esc(q.enunciado)+'</div><div class="cm">'+esc(q.comando)+'</div>';
+  ['A','B','C','D'].forEach(l=>{
+    h+='<button class="alt" data-l="'+l+'" onclick="resp('+i+',\''+l+'\')"><span class="lt">'+l+'</span><span>'+esc(q.alternativas[l])+'</span></button>';
+  });
+  h+='<div class="fb" id="fb'+i+'"></div>';
+  h+='<div class="acts" id="ac'+i+'"><button class="b1" onclick="tF('+i+')">Ver fundamento legal</button>';
+  h+='<button class="b2" onclick="tX('+i+')">Explicação do Prof. Caqui</button>';
+  h+='<button class="b3" onclick="rst('+i+')">↺ Tentar novamente</button>';
+  h+='<span class="gab">Gabarito: <b>'+q.gabarito+'</b></span></div>';
+  h+='<div class="fu" id="fu'+i+'"><h4>📖 Fundamento legal</h4>'+esc(q.fundamento)+'</div>';
+  h+='<div class="ca" id="ca'+i+'"><h4>🍊 Explicação didática do Professor Caqui</h4>'+esc(q.caqui)+'</div>';
+  d.innerHTML=h; return d;
+}
+function resp(i,l){
+  if(st[i]) return;
+  const q=QUESTOES[i], ok=l===q.gabarito; st[i]=ok?'ok':'no';
+  document.querySelectorAll('#q'+i+' .alt').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.l===q.gabarito) b.classList.add('cor');
+    else if(b.dataset.l===l) b.classList.add('err');
+  });
+  const fb=document.getElementById('fb'+i);
+  fb.className='fb '+(ok?'ok':'no');
+  fb.innerHTML=(ok?'<b>✓ Correto!</b> ':'<b>✗ Incorreto.</b> ')+esc(cl(q.feedbacks[l]))+(ok?'':' <br><b>Gabarito: '+q.gabarito+'</b> — '+esc(cl(q.feedbacks[q.gabarito])));
+  document.getElementById('ac'+i).classList.add('on');
+  nav(); us();
+}
+function tF(i){document.getElementById('fu'+i).classList.toggle('on');}
+function tX(i){document.getElementById('ca'+i).classList.toggle('on');}
+function rst(i){
+  delete st[i];
+  document.querySelectorAll('#q'+i+' .alt').forEach(b=>{b.disabled=false;b.classList.remove('cor','err');});
+  document.getElementById('fb'+i).className='fb';
+  document.getElementById('ac'+i).classList.remove('on');
+  document.getElementById('fu'+i).classList.remove('on');
+  document.getElementById('ca'+i).classList.remove('on');
+  nav(); us();
+}
+function go(i){
+  if(i<0||i>=QUESTOES.length) return;
+  document.querySelectorAll('.qc').forEach(e=>e.classList.remove('vis'));
+  document.getElementById('q'+i).classList.add('vis');
+  cur=i; nav(); upd();
+}
+function nav(){
+  document.querySelectorAll('#nv button').forEach((b,i)=>{
+    b.className=(i===cur?'act ':'')+(st[i]||'');
+  });
+}
+function upd(){
+  document.getElementById('pi').textContent=(cur+1)+' de '+QUESTOES.length;
+  document.getElementById('bp').disabled=cur===0;
+  document.getElementById('bn').disabled=cur===QUESTOES.length-1;
+}
+function us(){
+  const v=Object.values(st), a=v.filter(x=>x==='ok').length, n=QUESTOES.length;
+  document.getElementById('sR').textContent=v.length;
+  document.getElementById('sA').textContent=a;
+  document.getElementById('sE').textContent=v.length-a;
+  document.getElementById('pb').style.width=(v.length/n*100)+'%';
+  document.getElementById('pt').textContent=v.length+' de '+n+' respondidas';
+}
+init();
+</script>
+</body>
+</html>
